@@ -15,6 +15,12 @@ The `search` method can be used for listing records based on some conditions. Co
 - **Can be used by a single endpoint in API**
 This package doesn't serve API features, but you can set an endpoint to accept those parameters and do CRUD features like GraphQL. There is a method `api` that accepts all parameters and will implement any type of features of this package.
 
+#### Security:
+- Values, table names and column names are escaped, and `search` only accepts known operators. Pass raw values: if you escape them yourself, they are escaped twice.
+- Column names must be plain names. SQL expressions and aliases are not supported.
+- Escaping does not limit who can do what. Whoever can choose the parameters of `api` can read and change every table the DB user can access. Before exposing it, require authentication, allow only the tables and columns you intend, and use a DB user with minimal permissions.
+- Never take `callback` from the request, because it is called as PHP code.
+
 #### Run Web App:
 - There is a sample in here. You can create a DB and some tables and records. Make sure you set foreign keys too.
 - Now update samples.php and run `php samples.php`.
@@ -73,7 +79,7 @@ $generatrixCRUD::delete(
     237
 );
 
-// Search for multiple columns (AND, OR, XOR, ...) of target table (=, LIKE, NOT, ...) and list them ('AND' will be considered for joining conditions of conditions) You can add relationships like read method
+// Search for multiple columns (AND, OR, XOR) of target table (=, !=, <, >, LIKE, NOT LIKE, REGEXP, ...) and list them ('AND' will be considered for joining conditions of conditions) You can add relationships like read method
 $generatrixCRUD::search(
     ['OR' => [
         '=' => ['cityName' => 'dubai'],
