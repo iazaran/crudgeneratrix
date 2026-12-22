@@ -346,7 +346,7 @@ class GeneratrixCRUD
      * @param array $callback
      * @return array|bool|mysqli_result|string
      */
-    public static function api(string $type, array $table, int $id = null, array $relationships = [], string $relationshipDirection = 'LEFT', array $search = [], int $offset = 0, int $limit = 1000, array $callback = []): mysqli_result|bool|array|string
+    public static function api(string $type, array $table, ?int $id = null, array $relationships = [], string $relationshipDirection = 'LEFT', array $search = [], int $offset = 0, int $limit = 1000, array $callback = []): mysqli_result|bool|array|string
     {
         return match ($type) {
             'information' => self::information($table),
