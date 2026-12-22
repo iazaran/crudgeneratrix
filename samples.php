@@ -82,7 +82,7 @@ try {
         237
     ));
 
-    // Search for multiple columns (AND, OR, XOR, ...) of target table (=, LIKE, NOT, ...) and list them ('AND' will be considered for joining conditions of conditions) You can add relationships like read method
+    // Search for multiple columns (AND, OR, XOR) of target table (=, !=, <, >, LIKE, NOT LIKE, REGEXP, ...) and list them ('AND' will be considered for joining conditions of conditions) You can add relationships like read method
     var_dump($generatrixCRUD::search(
         ['OR' => [
             '=' => ['cityName' => 'dubai'],
